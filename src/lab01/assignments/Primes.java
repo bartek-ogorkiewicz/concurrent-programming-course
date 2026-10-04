@@ -27,7 +27,14 @@ public class Primes {
 
         @Override
         public void run() {
-            
+            for (int d = start; d <= end; d += step) {
+                if (foundDivisor != NO_DIVISOR) {
+                    return;
+                } if (n % d == 0) {
+                    foundDivisor = d;
+                    return;
+                }
+            }
         }
     }
 
@@ -42,15 +49,33 @@ public class Primes {
         // Remainders mod 30 that don't have common factors with 30.
         int[] starts = { 31, 37, 41, 43, 47, 49, 53, 59 };
 
-        // FIXME: implement
-
+        for (int p : smallPrimes) {
+            if (n == p) {
+                return true;
+            } else if (n % p == 0) {
+                return false;
+            }
+        }
         List<Thread> threads = new ArrayList<>();
+
+        int end = (int) Math.sqrt(n);
+        foundDivisor = NO_DIVISOR;
+
         for (int start : starts) {
-            threads.add(new Thread(Runnable r = new FindDivisor(n, )));
+            threads.add(new Thread(new FindDivisor(n, start, end, STEP)));
+        }
+        for (Thread t : threads) {
+            t.start();
         }
 
-        // FIXME: implement
-        return false;
+        try {
+            for (Thread t : threads) {
+                t.join();
+            }
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+        return foundDivisor == NO_DIVISOR;
     }
 
     public static void main(String[] args) {
