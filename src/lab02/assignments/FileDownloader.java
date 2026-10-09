@@ -7,6 +7,17 @@ public class FileDownloader {
     private static volatile int progress = 0;
     private static final int PROGRESS_MAX = 100;
 
+    private static class Downloader implements Runnable {
+        @Override
+        public void run() {
+            try {
+                doDownload();
+            } catch (InterruptedException e) {
+
+            }
+        }
+    }
+
     private static void doDownload() throws InterruptedException {
         while (progress < PROGRESS_MAX) {
             Thread.sleep(50); // Simulate download.
@@ -29,6 +40,7 @@ public class FileDownloader {
     }
 
     public static void main(String[] args) {
+        Thread t = null;
         try {
             while (true) {
                 refreshUI();
@@ -40,13 +52,23 @@ public class FileDownloader {
                 }
                 int c = System.in.read();
                 if (c == '\n') {
-                    doDownload();
+                    if (t != null && t.isAlive()) {
+                        t.interrupt();
+                    } else {
+                        progress = 0;
+                        t = new Thread(new Downloader());
+                        t.start();
+                    }
                 }
             }
         } catch (InterruptedException e) {
             System.out.println("Interrupted.");
         } catch (IOException e) {
             System.out.println(e);
+        } finally {
+            if (t != null) {
+                t.interrupt();
+            }
         }
     }
 }
