@@ -1,6 +1,6 @@
-# Parallel Programming Course
+# Concurrent Programming Course
 
-Lab solutions and exercises from the Parallel Programming course at the University of Warsaw (MIMUW).
+Lab solutions and exercises from the Concurrent Programming course at the University of Warsaw (MIMUW).
 
 ## Structure
 
