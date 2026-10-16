@@ -62,7 +62,7 @@ public class VectorStream {
                 try {
                     barrier.await();
                 } catch (InterruptedException | BrokenBarrierException e) {
-                    System.err.println("Wątek " + id + " przerwany.");
+                    System.err.println("Thread " + id + " interrupted.");
                     return;
                 }
             }
