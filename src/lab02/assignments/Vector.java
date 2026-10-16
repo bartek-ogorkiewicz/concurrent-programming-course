@@ -58,7 +58,9 @@ public class Vector {
 
         @Override
         public void run() {
-            // FIXME: implement
+            for (int i = begin; i < end; i++) {
+                result.elements[i] = left.elements[i] + right.elements[i];
+            }
         }
     }
 
@@ -70,7 +72,26 @@ public class Vector {
 
         ArrayList<Thread> threads = new ArrayList<>();
 
-        // FIXME: implement
+        for (int begin = 0; begin < elements.length; begin += SUM_CHUNK_LENGTH) {
+            int end = Math.min(begin + SUM_CHUNK_LENGTH, elements.length);
+            Thread t = new Thread(new SumHelper(this, v, result, begin, end));
+            threads.add(t);
+        }
+
+        for (Thread t : threads) {
+            t.start();
+        }
+
+        try {
+            for (Thread t : threads) {
+                t.join();
+            }
+        } catch (InterruptedException e) {
+            for (Thread t : threads) {
+                t.interrupt();
+            }
+            throw e;
+        }
 
         return result;
     }
@@ -94,7 +115,11 @@ public class Vector {
 
         @Override
         public void run() {
-            // FIXME: implement
+            int dotSum = 0;
+            for (int i = begin; i < end; i++) {
+                dotSum += left.elements[i] * right.elements[i];
+            }
+            result[resultPosition] = dotSum;
         }
     }
 
@@ -103,11 +128,34 @@ public class Vector {
             throw new IllegalArgumentException("Vector lengths differ.");
         }
 
-        int nThreads = 0;
+        int nThreads = (elements.length + DOT_CHUNK_LENGTH - 1) / DOT_CHUNK_LENGTH;
         int[] partialResults = new int[nThreads];
         int total = 0;
+        ArrayList<Thread> threads = new ArrayList<>();
 
-        // FIXME: implement
+        for (int begin = 0; begin < elements.length; begin += DOT_CHUNK_LENGTH) {
+            int end = Math.min(begin + DOT_CHUNK_LENGTH, elements.length);
+            Thread t = new Thread(new DotHelper(this, v, begin, end, partialResults, begin / DOT_CHUNK_LENGTH));
+            threads.add(t);
+        }
+
+        for (Thread t : threads) {
+            t.start();
+        }
+
+        try {
+            for (Thread t : threads) {
+                t.join();
+            }
+            for (int element : partialResults) {
+                total += element;
+            }
+        } catch (InterruptedException e) {
+            for (Thread t : threads) {
+                t.interrupt();
+            }
+            throw e;
+        }
 
         return total;
     }
