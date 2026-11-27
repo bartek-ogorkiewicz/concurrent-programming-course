@@ -1,0 +1,6 @@
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab07_pthreads/build/CMakeFiles/err.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab07_pthreads/build/CMakeFiles/primes.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab07_pthreads/build/CMakeFiles/producer-consumer.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab07_pthreads/build/CMakeFiles/readers-writers-template.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab07_pthreads/build/CMakeFiles/edit_cache.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab07_pthreads/build/CMakeFiles/rebuild_cache.dir

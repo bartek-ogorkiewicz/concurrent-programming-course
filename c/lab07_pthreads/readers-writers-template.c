@@ -18,26 +18,81 @@ struct ReadWriteLock {
 
 void read_write_lock_init(struct ReadWriteLock* rw)
 {
+    ASSERT_ZERO(pthread_mutex_init(&rw->mutex, NULL));
+    ASSERT_ZERO(pthread_cond_init(&rw->readers, NULL));
+    ASSERT_ZERO(pthread_cond_init(&rw->writers, NULL));
+    rw->n_reading = 0;
+    rw->n_writing = 0;
+    rw->n_readers_waiting = 0;
+    rw->n_writers_waiting = 0;
+    rw->signalling = false;
 }
 
 void read_write_lock_destroy(struct ReadWriteLock* rw)
 {
+    ASSERT_ZERO(pthread_cond_destroy(&rw->readers));
+    ASSERT_ZERO(pthread_cond_destroy(&rw->writers));
+    ASSERT_ZERO(pthread_mutex_destroy(&rw->mutex));
 }
 
 void before_write(struct ReadWriteLock* rw)
 {
+    ASSERT_ZERO(pthread_mutex_lock(&rw->mutex));
+    if (rw->n_readers_waiting > 0 || rw->n_reading > 0 || rw->n_writing > 0 || rw->signalling == true) {
+        rw->n_writers_waiting++;
+        do {
+            ASSERT_ZERO(pthread_cond_wait(&rw->writers, &rw->mutex));
+        } while (rw->n_writing > 0 || rw->n_reading > 0 || rw->signalling == false);
+        rw->signalling = false;
+        rw->n_writers_waiting--;
+    }
+    rw->n_writing++;
+    ASSERT_ZERO(pthread_mutex_unlock(&rw->mutex));
 }
 
 void after_write(struct ReadWriteLock* rw)
 {
+    ASSERT_ZERO(pthread_mutex_lock(&rw->mutex));
+    rw->n_writing--;
+    if (rw->n_readers_waiting > 0) {
+        rw->signalling = true;
+        ASSERT_ZERO(pthread_cond_broadcast(&rw->readers));
+    } else if (rw->n_writers_waiting > 0) {
+        rw->signalling = true;
+        ASSERT_ZERO(pthread_cond_signal(&rw->writers));
+    }
+    ASSERT_ZERO(pthread_mutex_unlock(&rw->mutex));
 }
 
 void before_read(struct ReadWriteLock* rw)
 {
+    ASSERT_ZERO(pthread_mutex_lock(&rw->mutex));
+    if (rw->n_writers_waiting > 0 || rw->n_writing > 0 || rw->signalling == true) {
+        rw->n_readers_waiting++;
+        do {
+            ASSERT_ZERO(pthread_cond_wait(&rw->readers, &rw->mutex));
+        } while (rw->n_writing > 0);
+        rw->signalling = false;
+        rw->n_readers_waiting--;
+    }
+    rw->n_reading++;
+    ASSERT_ZERO(pthread_mutex_unlock(&rw->mutex));
 }
 
 void after_read(struct ReadWriteLock* rw)
 {
+    ASSERT_ZERO(pthread_mutex_lock(&rw->mutex));
+    rw->n_reading--;
+    if (rw->n_reading == 0) {
+        if (rw->n_writers_waiting > 0) {
+            rw->signalling = true;
+            ASSERT_ZERO(pthread_cond_signal(&rw->writers));
+        } else if (rw->n_readers_waiting > 0) {
+            rw->signalling = true;
+            ASSERT_ZERO(pthread_cond_broadcast(&rw->readers));
+        }
+    }
+    ASSERT_ZERO(pthread_mutex_unlock(&rw->mutex));
 }
 
 /* ---------------------- Example program ---------------------- */

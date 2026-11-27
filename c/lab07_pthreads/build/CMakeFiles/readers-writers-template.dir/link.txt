@@ -1,0 +1,1 @@
+/usr/bin/cc -g -Wall -Wextra -Wno-sign-compare -Wno-unused-parameter -pthread -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names "CMakeFiles/readers-writers-template.dir/readers-writers-template.c.o" -o readers-writers-template  liberr.a
