@@ -1,0 +1,1 @@
+/usr/bin/cc -g -Wall -Wextra -Wno-sign-compare -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/fork.dir/fork.c.o -o fork  liberr.a

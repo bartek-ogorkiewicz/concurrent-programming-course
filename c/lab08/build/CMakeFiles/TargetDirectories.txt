@@ -1,0 +1,9 @@
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/err.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/hello-world.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/fork.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/wait.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/exec.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/tree.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/line.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/edit_cache.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab08/build/CMakeFiles/rebuild_cache.dir
