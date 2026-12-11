@@ -1,0 +1,11 @@
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/err.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/child-pipe.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/parent-pipe.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/parent-dup.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/child-fifo.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/parent-fifo.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/pipeline-utils.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/pipeline.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/pipeline-tester.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/edit_cache.dir
+/Users/bartek/mimuw/pw/parallel-programming-course/c/lab09/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,1 @@
+/usr/bin/cc -g -Wall -Wextra -Wno-sign-compare -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names "CMakeFiles/parent-fifo.dir/parent-fifo.c.o" -o parent-fifo  liberr.a
